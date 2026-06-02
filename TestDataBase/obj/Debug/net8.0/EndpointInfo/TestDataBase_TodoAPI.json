@@ -1,0 +1,369 @@
+{
+  "x-generator": "NSwag v14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))",
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TodoAPI v1",
+    "version": "v1"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "Get",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/player/add": {
+      "post": {
+        "operationId": "PostPlayerAdd",
+        "requestBody": {
+          "x-name": "player",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Player"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/game/add": {
+      "post": {
+        "operationId": "PostGameAdd",
+        "requestBody": {
+          "x-name": "game",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Game"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/gameplayerset/add": {
+      "post": {
+        "operationId": "PostGameplayersetAdd",
+        "requestBody": {
+          "x-name": "batch",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GamePlayerSetBatch"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/score/add": {
+      "post": {
+        "operationId": "PostScoreAdd",
+        "requestBody": {
+          "x-name": "batch",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScoreBatch"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/death/add": {
+      "post": {
+        "operationId": "PostDeathAdd",
+        "requestBody": {
+          "x-name": "batch",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeathBatch"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/player/exists/{id}": {
+      "get": {
+        "operationId": "GetPlayerExists",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/game/lastid": {
+      "get": {
+        "operationId": "GetGameLastid",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/query": {
+      "get": {
+        "operationId": "GetQuery",
+        "parameters": [
+          {
+            "name": "cmd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "GetSchema",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/game/{id}/heatmap": {
+      "get": {
+        "operationId": "GetGameHeatmap",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Player": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Game": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPlayerSet": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "heatMap": {
+            "type": "string"
+          },
+          "gameMode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mapName": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "GamePlayerSetBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gamePlayerSets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GamePlayerSet"
+            }
+          }
+        }
+      },
+      "GamePlayerSet": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idGame": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPlayer": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ScoreBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Score"
+            }
+          }
+        }
+      },
+      "Score": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "idGame": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPlayer": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "points": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DeathBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deaths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Death"
+            }
+          }
+        }
+      },
+      "Death": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "victimId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "killerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "weapon": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distance": {
+            "type": "number",
+            "format": "float"
+          },
+          "idGame": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "time": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      }
+    }
+  }
+}
